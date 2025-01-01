@@ -53,3 +53,10 @@ Una manera de saber si hay data cargandose cuando entramos en las rutas, es a tr
 ![image](https://github.com/user-attachments/assets/aed34844-14a0-4cf2-b80f-3833054ec055)
 Otra manera es usando la funcion `defer` para mostrar partes del componente aunque todavía no este lista la data. 
 
+>[!NOTE]
+![image](https://github.com/user-attachments/assets/6065b4df-4234-438a-a520-aa9f6b8c957e)
+Para proteger las rutas, usamos funciones loader que chequeen, por ejemplo, si el usuario está autenticado. 
+![image](https://github.com/user-attachments/assets/8759b457-41c1-498b-beb3-9c52195188cb)
+
+
+
