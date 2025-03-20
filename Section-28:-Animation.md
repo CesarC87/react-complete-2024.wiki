@@ -62,9 +62,18 @@ Pero si los elementos desaparecen del dom, tenemos que usar el componente `<Anim
 ![image](https://github.com/user-attachments/assets/a7399f26-843d-4efd-871d-ac12bfc35849)
 
 * En ChallengeItem, vamos a setear la prop de layout y ademas la de exit. Esto para decirle a framer que cuando el componente salga del DOM, ejecute esa animación. 
-* En Challenges envolvemos con `<AnimatePresence>` a los elementos que van a participar de la animación. En este caso, tanto la lista (ol) de tareas como el mensaje de fallback `"No challenges found."`. Le seteamos `motion` tanto a <ol> como a <p> y además les seteamos `key`, para agregar un identificador que le ayude a framer motion a identificarlos separadamente. Siempre debemos agregar una key cuando envolvamos varios elementos en AnimatePresence. Por ultimo, seteamos en ese wrapper el `mode="wait"`. Esto hace que espere a que se cumpla una animación para comenzar la otra, de manera que cuando elminamos el ultimo item de la lista, se ejecuta su animación de exit y luego comienza la del mensaje del fallback, asegurando una transición suave entre los 2 elementos. 
+* En Challenges envolvemos con `<AnimatePresence>` a los elementos que van a participar de la animación. En este caso, tanto la lista (ol) de tareas como el mensaje de fallback `"No challenges found."`. Le seteamos `motion` tanto a `<ol>` como a `<p>` y además les seteamos `key`, para agregar un identificador que le ayude a framer motion a identificarlos separadamente. Siempre debemos agregar una key cuando envolvamos varios elementos en AnimatePresence. Por ultimo, seteamos en ese wrapper el `mode="wait"`. Esto hace que espere a que se cumpla una animación para comenzar la otra, de manera que cuando elminamos el ultimo item de la lista, se ejecuta su animación de exit y luego comienza la del mensaje del fallback, asegurando una transición suave entre los 2 elementos. 
 
 >[!NOTE]
 La prop layout anima cambios de posición, por ejemplo cuando cambia la posición de un item en una lista. Pero a veces puede tener complicaciones. En nuestro caso, cuando expandimos la descripción del itema tarea, hay un cambio en el height, lo que produce una animación extraña. Una solución es animar ese div que tiene la descripción del item, para lo cual debemos setearle una animación initial y una exit, y por ello envolverlo en AnimatePresence. Asi le decimos que inicia con un height y opacity en 0, para luego pasar a heigth auto y opacity 1, y luego reestablecer los valores al exit. 
 
 Si queremos reiniciar una animación, podemos simplemente reiniciar el componente con la prop key, que re-monta el componente. 
+
+***
+
+![image](https://github.com/user-attachments/assets/0d6acf0f-433a-4480-923a-0e2679ca45fd)
+![image](https://github.com/user-attachments/assets/65f600fb-e0a2-4a88-9585-11af7fb7fef6)
+
+>[!NOTE]
+Framer nos facilita obtener valores del scroll para transformarlos y pasarlos a los componentes. Con el useScroll, tenemos los px que el usuario scrolleo y con el useTransform, los convertimos a valores que podamos pasarle a los elementos en los atributos style. scrollY va como 1er argumento, luego un conjunto de valores que va a ser a los que va a atender la funcion, y 3ero el rango de valores hacia donde va a ir. Ejemplo: `const opacityHero = useTransform(scrollY, [0, 300, 500], [1, 1, 0]);`
+Acá va a estar atento a los valores de px de scroll de 0, 300 y 500 como breakpoints, y en esos aplicará los valores del siguiente [] , es decir ira desde 1, hacia 1 y luego toda una graduación hasta 0.
